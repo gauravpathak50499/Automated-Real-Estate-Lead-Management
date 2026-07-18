@@ -1,0 +1,406 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -416,
+        -208
+      ],
+      "id": "1e2084b4-437d-4101-8405-3301700a2e73",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "a81bc0aa-a65b-468b-9af5-8d3d16cd5c74",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -400,
+        -16
+      ],
+      "id": "69ab2845-8609-4634-a808-8d649684c878",
+      "name": "Webhook",
+      "webhookId": "a81bc0aa-a65b-468b-9af5-8d3d16cd5c74"
+    },
+    {
+      "parameters": {
+        "formTitle": "for ESTATE consultant",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name"
+            },
+            {
+              "fieldLabel": "Age"
+            },
+            {
+              "fieldLabel": "phone no.",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "budget",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "Interested location",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Salt lake"
+                  },
+                  {
+                    "option": "New town"
+                  },
+                  {
+                    "option": "Howrah"
+                  },
+                  {
+                    "option": "other"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        -368,
+        192
+      ],
+      "id": "d9643e74-48d9-47ab-80b1-6b08775cc9b9",
+      "name": "On form submission",
+      "webhookId": "91e26e06-6c87-42cb-b480-0423143256a9"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1a7c086-7703-4799-8da9-fed3eafaa343",
+              "name": "Name",
+              "value": "={{ $json.Name }}",
+              "type": "string"
+            },
+            {
+              "id": "3a473778-74f4-463f-8f05-bd1df4089130",
+              "name": "Age",
+              "value": "={{ $json.Age }}",
+              "type": "string"
+            },
+            {
+              "id": "43c08d4e-91ce-4d25-9d0c-039d2d92415a",
+              "name": "phone no.",
+              "value": "={{ $json['phone no.'] }}",
+              "type": "number"
+            },
+            {
+              "id": "1ab18604-6411-475e-b3e3-f3b9d4e271ec",
+              "name": "budget",
+              "value": "={{ $json.budget }}",
+              "type": "number"
+            },
+            {
+              "id": "99fcc237-ef43-4308-a261-04f9be87e8c3",
+              "name": "Interested location",
+              "value": "={{ $json['Interested location'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -80,
+        -16
+      ],
+      "id": "28349a51-9688-49ed-b102-fa2b2c55e606",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1AvF1dn-26NAXy7rIce3bUW-C7NmxgPp4pI6euy9DQjM",
+          "mode": "list",
+          "cachedResultName": "p1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AvF1dn-26NAXy7rIce3bUW-C7NmxgPp4pI6euy9DQjM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AvF1dn-26NAXy7rIce3bUW-C7NmxgPp4pI6euy9DQjM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $('On form submission').item.json.Name }}",
+            "Age": "={{ $('On form submission').item.json.Age }}",
+            "phone number": "={{ $('On form submission').item.json['phone no.'] }}",
+            "Budget": "={{ $('On form submission').item.json.budget }}",
+            "interested location": "={{ $('On form submission').item.json['Interested location'] }}",
+            "eligibility": "={{ $json.LeadStatus }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Age",
+              "displayName": "Age",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "phone number",
+              "displayName": "phone number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "interested location",
+              "displayName": "interested location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "eligibility",
+              "displayName": "eligibility",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        640,
+        -32
+      ],
+      "id": "3c9613f5-5989-4604-9b2e-b075103fc7d2",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "HrXcLfeQZg4eDPk8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "gauravpathak91133@gmail.com",
+        "subject": "lead message",
+        "emailType": "text",
+        "message": "=Hello,\n\nA new lead has been verified and qualified by the Lead Qualification System.\n\nLead Details\n----------------------------\nName: {{ $json.Name }}\nAge: {{ $json.Age }}\nPhone Number:{{ $json['phone number'] }} \nBudget: ₹{{ $json.Budget }}\nInterested Location:{{ $json['interested location'] }}\n\n\nThe lead has passed all validation checks and is considered genuine. Please contact the customer at the earliest opportunity.\n\nThis is an automated email generated by the n8n workflow.\n\nRegards,\nLead Qualification System",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        944,
+        -32
+      ],
+      "id": "a67f92a3-6ba3-4d1d-895c-2bd7bad7b48d",
+      "name": "Send a message",
+      "webhookId": "cfb82d5c-b61c-49e2-8bcd-a7504bb55763",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "VvqQoVQn5aeheEsV",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\n\n// ----------------------\n// Read Fields\n// ----------------------\n\nconst name = String(data[\"Name\"] || \"\").trim();\nconst age = Number(data[\"Age\"]);\nconst budget = Number(data[\"budget\"]);\nconst location = String(data[\"Interested location\"] || \"\").trim();\n\n// ----------------------\n// Phone Extraction\n// ----------------------\n\nlet phoneData = data[\"phone no\"];\nlet phone = \"\";\n\nif (typeof phoneData === \"object\" && phoneData !== null) {\n    phone = String(Object.values(phoneData)[0] || \"\");\n} else {\n    phone = String(phoneData || \"\");\n}\n\nphone = phone.trim();\n\n// ----------------------\n// Name Validation\n// ----------------------\n\nconst invalidNames = [\n    \"test\",\n    \"testing\",\n    \"admin\",\n    \"unknown\",\n    \"guest\",\n    \"user\",\n    \"abc\",\n    \"xyz\",\n    \"asdf\",\n    \"qwerty\",\n    \"demo\"\n];\n\nconst nameRegex = /^[A-Za-z ]+$/;\n\nconst validName =\n    name.length >= 2 &&\n    nameRegex.test(name) &&\n    !invalidNames.includes(name.toLowerCase());\n\n// ----------------------\n// Age Validation\n// ----------------------\n\nconst validAge =\n    Number.isInteger(age) &&\n    age >= 18 &&\n    age <= 100;\n\n// ----------------------\n// Phone Validation\n// ----------------------\n\n// Remove spaces, brackets, hyphens and +\nphone = phone.replace(/[\\s()+-]/g, \"\");\n\n// Remove country code\nif (phone.startsWith(\"91\") && phone.length === 12) {\n    phone = phone.slice(2);\n}\n\nconst validPhone =\n    /^\\d{10}$/.test(phone) &&\n    /^[6-9]/.test(phone);\n\n// ----------------------\n// Budget Validation\n// ----------------------\n\nconst validBudget =\n    !isNaN(budget) &&\n    budget > 0;\n\n// ----------------------\n// Location Validation\n// ----------------------\n\nconst validLocation =\n    location.length >= 2;\n\n// ----------------------\n// Final Decision\n// ----------------------\n\nconst isGenuine =\n    validName &&\n    validAge &&\n    validPhone &&\n    validBudget &&\n    validLocation;\n\n// ----------------------\n// Return\n// ----------------------\n\nreturn [\n{\n    json: {\n        ...data,\n        LeadStatus: isGenuine ? \"Genuine\" : \"Not Genuine\"\n    }\n}\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        128,
+        -16
+      ],
+      "id": "2000a69d-d865-4a5f-afda-5ed6b2b4024d",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b6a9612f-6a05-4639-91b6-0cdd455edbf8",
+              "leftValue": "={{ $json.LeadStatus }}",
+              "rightValue": "Genuine",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        336,
+        -16
+      ],
+      "id": "970c86b9-f4d0-4e45-9462-18b5c812ed43",
+      "name": "If"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "7b1e37d0-0d08-44bd-b9ab-8edfdea5a69a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3a7380ef3abf8778cab0126e033c5d7e2745161e084d19ca30d761d6ed15dfff"
+  },
+  "nodeGroups": [],
+  "id": "sjzuAvpm3u9hIYVv",
+  "tags": []
+}
